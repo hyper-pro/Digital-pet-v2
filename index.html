@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desktop Cat for Android — Your Tiny Pixel Companion</title>
+  <meta name="description" content="Bring an adorable pixel cat to your Android screen. Walks on screen edges, plays with yarn, naps, and stays untouchable when you need to tap through. Lightweight for 1GB–2GB RAM phones." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <img src="frames/idle_1.png" alt="" class="pixel-art" />
+        </span>
+        <span class="brand-text">Desktop Cat</span>
+        <span class="brand-badge">Android</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo">Live Demo</a>
+        <a href="#features">Features</a>
+        <a href="#specs">Lightweight</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="roamPageBtn" class="btn btn-ghost btn-sm" type="button" title="Toggle a cat roaming on this webpage">
+          <span class="dot-live" aria-hidden="true"></span>
+          Roam This Page
+        </button>
+        <a href="https://drive.google.com/uc?id=1h73k9vpwabMAcwowZIZDqmqrXeoA9Y29" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Download APK
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Interactive Mobile Simulator -->
+    <section class="hero" id="demo">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-tag">
+            <span class="pill-dot"></span>
+            Built for Android • 1GB–2GB RAM Friendly
+          </div>
+          <h1>
+            A tiny pixel cat that
+            <span class="gradient-text">lives on your phone screen.</span>
+          </h1>
+          <p class="hero-sub">
+            Watch her wander across your apps, curl up for a nap, chase yarn, or climb along the
+            <strong>left &amp; right edges</strong> of your screen. Need to tap behind her? Turn on
+            <strong>Untouchable Mode</strong> in one tap.
+          </p>
+
+          <div class="hero-cta">
+            <a href="https://drive.google.com/uc?id=1h73k9vpwabMAcwowZIZDqmqrXeoA9Y29" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download APK Free
+            </a>
+            <a href="#features" class="btn btn-secondary btn-lg">
+              Explore Features
+            </a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-item">
+              <strong>~4 MB</strong>
+              <span>Sprite RAM</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <strong>8</strong>
+              <span>Pixel Animations</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <strong>30 FPS</strong>
+              <span>Battery Saver</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Phone Demo -->
+        <div class="demo-panel">
+          <div class="demo-header">
+            <span class="demo-badge">Interactive Live Preview</span>
+            <span class="demo-hint">Drag the cat to the left/right edge, or tap her to pet!</span>
+          </div>
+
+          <div class="phone-stage-wrap">
+            <div class="phone-frame" id="phoneFrame">
+              <div class="phone-notch"></div>
+              <div class="phone-status-bar">
+                <span>17:40</span>
+                <span class="status-pill-mini" id="simStatusBadge">Active</span>
+              </div>
+
+              <!-- Simulated background app tiles (tests touch-through!) -->
+              <div class="phone-bg-apps">
+                <div class="bg-card">
+                  <div class="bg-card-title">Try Touch-Through Mode</div>
+                  <p class="bg-card-sub">Toggle <strong>Untouchable</strong> below, then tap this button right through the cat:</p>
+                  <button type="button" class="bg-test-btn" id="bgTestBtn">
+                    Tap App Behind Cat (<span id="bgTapCount">0</span>)
+                  </button>
+                </div>
+                <div class="bg-mini-grid">
+                  <div class="bg-tile">🎵 Music</div>
+                  <div class="bg-tile">💬 Chat</div>
+                  <div class="bg-tile">🎮 Games</div>
+                  <div class="bg-tile">📷 Photos</div>
+                </div>
+              </div>
+
+              <!-- Live Cat Canvas inside Phone -->
+              <canvas id="phoneCatCanvas" class="phone-cat-canvas"></canvas>
+
+              <div class="phone-home-bar"></div>
+            </div>
+
+            <!-- Live App Controls -->
+            <div class="control-deck">
+              <div class="deck-top">
+                <div>
+                  <h3>Control Panel</h3>
+                  <p>Exactly like the Android app</p>
+                </div>
+                <button type="button" id="simPowerBtn" class="power-toggle active">
+                  Cat ON
+                </button>
+              </div>
+
+              <div class="quick-actions" role="group" aria-label="Cat Actions">
+                <button type="button" class="chip-btn" data-action="pet">♥ Pet</button>
+                <button type="button" class="chip-btn" data-action="play">🧶 Play</button>
+                <button type="button" class="chip-btn" data-action="zoomies">⚡ Zoomies</button>
+                <button type="button" class="chip-btn" data-action="stretch">🐾 Stretch</button>
+                <button type="button" class="chip-btn" data-action="nap">😴 Nap</button>
+                <button type="button" class="chip-btn" data-action="edge">🧱 Edge Walk</button>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Cat Size</span>
+                  <strong id="simScaleVal">1.1x</strong>
+                </div>
+                <input type="range" id="simScaleSlider" min="0.6" max="2.2" step="0.1" value="1.1" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Opacity</span>
+                  <strong id="simOpacityVal">100%</strong>
+                </div>
+                <input type="range" id="simOpacitySlider" min="0.3" max="1" step="0.05" value="1" />
+              </div>
+
+              <label class="switch-row">
+                <div>
+                  <strong>Untouchable Mode</strong>
+                  <span>Taps pass straight through the cat</span>
+                </div>
+                <input type="checkbox" id="simUntouchable" />
+                <span class="switch-ui"></span>
+              </label>
+
+              <label class="switch-row">
+                <div>
+                  <strong>Sleep Lock</strong>
+                  <span>Keep curled up napping</span>
+                </div>
+                <input type="checkbox" id="simSleep" />
+                <span class="switch-ui"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Everything You Wanted on Mobile</span>
+          <h2>Small, cozy, and packed with thoughtful controls.</h2>
+          <p>Designed with Material 3 so managing your floating pet feels effortless.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🧱</div>
+            <h3>Left &amp; Right Edge Walking</h3>
+            <p>
+              Drag your cat to the left or right edge of your phone screen and release — she snaps
+              onto the side and walks up and down along the border.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">👆</div>
+            <h3>Untouchable (Touch-Through)</h3>
+            <p>
+              Playing a game or typing? Enable Untouchable Mode and every tap and swipe passes
+              straight through the cat to the app underneath.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📏</div>
+            <h3>Instant Size &amp; Opacity</h3>
+            <p>
+              Scale her from a tiny <strong>0.5x</strong> pocket kitten to a <strong>2.5x</strong>
+              chonky companion, and fade her opacity down to 25% anytime.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>8 Expressive Pixel Animations</h3>
+            <p>
+              Walk, Zoomies, Jump, Play with Yarn, Stretch, Nap with floating Zzzs, Blink, and
+              happy hearts when you pet her.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🔔</div>
+            <h3>Notification Bar Quick Controls</h3>
+            <p>
+              No need to reopen the app. Turn the cat off or toggle Untouchable Mode directly from
+              your Android notification shade.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🔋</div>
+            <h3>1GB–2GB RAM &amp; Battery Saver</h3>
+            <p>
+              Flip on the built-in <strong>30 FPS Low-RAM Saver</strong> to cut CPU usage in half
+              on entry-level phones while keeping her smooth.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightweight Specs Strip -->
+    <section class="section specs-section" id="specs">
+      <div class="container specs-card">
+        <div class="specs-copy">
+          <span class="section-eyebrow">Built for Speed &amp; Simplicity</span>
+          <h2>No bloat. No ads. Just your pixel cat.</h2>
+          <p>
+            Unlike heavy 3D pet apps that drain your battery and lag on budget phones, Desktop Cat
+            uses crisp 104×90 pixel sprites and a lightweight native overlay view.
+          </p>
+          <ul class="specs-list">
+            <li>Requires Android 8.0 (Oreo) or newer</li>
+            <li>Only ~4 MB memory footprint for all 104 frames</li>
+            <li>Optional Gravity Fall &amp; Haptic Petting feedback</li>
+            <li>Single-tap Turn Off from app or notification</li>
+          </ul>
+        </div>
+        <div class="specs-showcase">
+          <div class="sprite-strip">
+            <div class="sprite-box"><img src="frames/idle_1.png" alt="Idle cat" class="pixel-art" /><span>Idle</span></div>
+            <div class="sprite-box"><img src="frames/walk_2.png" alt="Walking cat" class="pixel-art" /><span>Walk</span></div>
+            <div class="sprite-box"><img src="frames/run_3.png" alt="Running cat" class="pixel-art" /><span>Zoomies</span></div>
+            <div class="sprite-box"><img src="frames/play_4.png" alt="Playing cat" class="pixel-art" /><span>Play</span></div>
+            <div class="sprite-box"><img src="frames/stretch_1.png" alt="Stretching cat" class="pixel-art" /><span>Stretch</span></div>
+            <div class="sprite-box"><img src="frames/sleep_1.png" alt="Sleeping cat" class="pixel-art" /><span>Sleep</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Quick Answers</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I make the cat walk on the side of my screen?</summary>
+            <p>
+              Simply touch and drag the cat to either the left or right edge of your phone screen and
+              let go. She will automatically snap to that edge and walk up and down along the side!
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Will the cat block me from tapping buttons in other apps?</summary>
+            <p>
+              No! Turn on <strong>Untouchable Mode</strong> in the app (or tap "Untouchable" in the
+              notification bar). All touches will pass straight through the cat to whatever is behind her.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it work on 1GB or 2GB RAM phones?</summary>
+            <p>
+              Yes. All 104 pixel frames take only ~4 MB of RAM, and you can enable the built-in
+              <strong>Battery &amp; Low-RAM Saver (30 FPS)</strong> switch for extra smoothness.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I turn the cat off quickly?</summary>
+            <p>
+              Tap <strong>Turn Cat Off</strong> in the app or tap <strong>Turn Off</strong> right on
+              the persistent notification without even leaving your current app.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-cat-badge">
+            <img src="frames/play_3.png" alt="Desktop Cat playing" class="pixel-art" />
+          </div>
+          <h2>Ready to adopt your pocket pixel cat?</h2>
+          <p>Download the Android APK and bring Desktop Cat to your phone screen in seconds.</p>
+          <a href="https://drive.google.com/uc?id=1h73k9vpwabMAcwowZIZDqmqrXeoA9Y29" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            Download Desktop Cat APK
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-text">Desktop Cat</span>
+      </div>
+      <p>Made with love for pixel pet fans • Hosted on GitHub Pages</p>
+      <a href="https://drive.google.com/uc?id=1h73k9vpwabMAcwowZIZDqmqrXeoA9Y29" target="_blank" rel="noopener noreferrer">Download APK</a>
+    </div>
+  </footer>
+
+  <!-- Optional Page-Roaming Cat Canvas -->
+  <canvas id="pageCatCanvas" class="page-cat-canvas" hidden></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
